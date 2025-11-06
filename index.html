@@ -1,124 +1,77 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>GlowDrop – Daily Message</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    body {
-      background: #f8f1ff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      color: #3b264f;
-    }
-    .card {
-      background: #ffffff;
-      padding: 24px 28px;
-      border-radius: 18px;
-      max-width: 360px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-    .title {
-      font-size: 14px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #a789d7;
-      margin-bottom: 8px;
-    }
-    .message {
-      font-size: 20px;
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-    .ritual {
-      font-size: 13px;
-      color: #7e669f;
-    }
-    .date {
-      margin-top: 14px;
-      font-size: 11px;
-      color: #b2a3cf;
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="title">today’s glow message</div>
-    <div id="message" class="message"></div>
-    <div id="ritual" class="ritual"></div>
-    <div id="date" class="date"></div>
-  </div>
+<script>
+  // 7 intros, 11 core truths, 13 rituals
+  const intros = [
+    "Today, remember:",
+    "Gentle reminder:",
+    "Soft truth for your heart:",
+    "Your GlowDrop whispers:",
+    "Note to your future self:",
+    "For your nervous system today:",
+    "Little glow for you:"
+  ];
 
-  <script>
-    const messages = [
-      {
-        text: "You are safe to begin again.",
-        ritual: "Take one slow breath in and one slow breath out."
-      },
-      {
-        text: "Even quiet progress is still progress.",
-        ritual: "Think of one tiny thing you did right today."
-      },
-      {
-        text: "You don’t have to shine loudly to glow.",
-        ritual: "Place your hand on your heart and thank it for carrying you."
-      },
-      {
-        text: "Your past does not cancel your future.",
-        ritual: "Imagine a soft reset button and press it in your mind."
-      },
-      {
-        text: "You are allowed to rest without earning it.",
-        ritual: "Relax your shoulders and unclench your jaw right now."
-      },
-      {
-        text: "The right people are drawn to your quiet light.",
-        ritual: "Send love in your thoughts to someone who once helped you."
-      },
-      {
-        text: "You are not behind. You are on your own timing.",
-        ritual: "Whisper, 'I’m allowed to go at my pace.'"
-      },
-      {
-        text: "Your tenderness is not a weakness, it’s your superpower.",
-        ritual: "Remember a moment you were kind to someone (or yourself)."
-      },
-      {
-        text: "You survived every hard day so far.",
-        ritual: "Name one proof that you are stronger than before."
-      },
-      {
-        text: "You are worthy of soft things and safe people.",
-        ritual: "Picture a place where you feel truly safe, even for 5 seconds."
-      }
-    ];
+  const cores = [
+    "You are worthy of soft things and safe people.",
+    "Your pace is still progress, even when it feels slow.",
+    "You are allowed to begin again as many times as you need.",
+    "Your feelings make sense, even if others don’t see them.",
+    "You are not behind; you are right on time for your path.",
+    "Rest is a responsibility, not a reward you must earn.",
+    "You are loved more than your productivity or performance.",
+    "Your sensitivity is proof of your huge, living heart.",
+    "You have survived all your worst days so far.",
+    "Your dreams are allowed to change as you grow.",
+    "You deserve spaces where your whole self can exhale."
+  ];
 
-    function getDailyIndex() {
-      const today = new Date();
-      const start = new Date(Date.UTC(2025, 0, 1));
-      const diffMs = today - start;
-      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      return ((diffDays % messages.length) + messages.length) % messages.length;
-    }
+  const rituals = [
+    "Place one hand on your chest and notice three slow breaths.",
+    "Relax your jaw, drop your shoulders, and unclench your toes.",
+    "Think of one person, place, or memory that makes you feel safe.",
+    "Whisper your own name softly, like you would say it to someone you love.",
+    "Look around and name three colors you can see right now.",
+    "Take a sip of water like it’s a tiny act of self-respect.",
+    "Text or write one kind sentence—to yourself or someone else.",
+    "Close your eyes for five seconds and imagine a soft lavender light around you.",
+    "Stretch your arms up, then wrap them around yourself in a small hug.",
+    "Write down one thing you’re proud of surviving.",
+    "Notice one thing that is working out better than you expected.",
+    "Thank your body, out loud or in your head, for carrying you until today.",
+    "Choose one tiny task and do it slowly, like a ritual, not a chore."
+  ];
 
-    function showMessage() {
-      const idx = getDailyIndex();
-      const msg = messages[idx];
+  // Day index based on date (same logic as before)
+  function getDayIndex() {
+    const today = new Date();
+    const start = new Date(Date.UTC(2025, 0, 1)); // Jan 1, 2025 as day 0
+    const diffMs = today - start;
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    return diffDays;
+  }
 
-      document.getElementById("message").textContent = msg.text;
-      document.getElementById("ritual").textContent = msg.ritual;
+  // Build a unique combo for the day
+  function getMessageForDay(dayIndex) {
+    const intro = intros[(dayIndex % intros.length + intros.length) % intros.length];
+    const core = cores[(dayIndex % cores.length + cores.length) % cores.length];
+    const ritual = rituals[(dayIndex % rituals.length + rituals.length) % rituals.length];
 
-      const now = new Date();
-      document.getElementById("date").textContent =
-        "This message is for: " + now.toDateString();
-    }
+    return {
+      text: intro + " " + core,
+      ritual: ritual
+    };
+  }
 
-    showMessage();
-  </script>
-</body>
-</html>
+  function showMessage() {
+    const dayIndex = getDayIndex();
+    const msg = getMessageForDay(dayIndex);
+
+    document.getElementById("message").textContent = msg.text;
+    document.getElementById("ritual").textContent = msg.ritual;
+
+    const now = new Date();
+    document.getElementById("date").textContent =
+      "This message is for: " + now.toDateString();
+  }
+
+  showMessage();
+</script>
